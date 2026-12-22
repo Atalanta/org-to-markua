@@ -57,6 +57,7 @@
         default = {
           type = "app";
           program = "${self.packages.${system}.default}/bin/org-to-markua";
+          meta.description = self.packages.${system}.default.meta.description;
         };
       });
 
