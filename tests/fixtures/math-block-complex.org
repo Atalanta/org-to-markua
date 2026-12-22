@@ -1,0 +1,9 @@
+* Complex block
+
+Before the block.
+
+#+begin_math
+\sum_{i=1}^{n} a_i b_i = \frac{n(n+1)}{2} \quad x*y*z \leq \forall x \in A
+#+end_math
+
+After the block, with \(x_1\) inline.

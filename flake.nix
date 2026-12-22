@@ -41,7 +41,7 @@
             [ -n "$input" ] || invalid
 
             args=(
-              --from=org
+              --from=${./src}/preserve-mathematical-blocks.lua
               --to=commonmark
               --wrap=none
               --lua-filter=${./src}/preserve-mathematical-notation.lua
@@ -67,6 +67,9 @@
         } ''
           lua ${./tests}/mathematical-notation-test.lua \
             ${./src}/mathematical-notation.lua
+
+          lua ${./tests}/mathematical-blocks-test.lua \
+            ${./src}/mathematical-blocks.lua
 
           touch $out
         '';

@@ -1,0 +1,5 @@
+* Block
+
+#+begin_math
+a \in A
+#+end_math
