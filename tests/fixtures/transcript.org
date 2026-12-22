@@ -1,0 +1,27 @@
+* Code blocks
+
+A transcript, with no line numbers:
+
+#+begin_example
+:INV
+
+You're not holding anything.
+#+end_example
+
+A transcript with them:
+
+#+begin_example -n
+:INV
+#+end_example
+
+Numbering from ten:
+
+#+begin_src python -n 10
+x = 1
+#+end_src
+
+Source without numbers:
+
+#+begin_src python
+print("hello")
+#+end_src

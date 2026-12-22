@@ -1,10 +1,14 @@
 # Literal blocks
 
-    #+begin_math
-    a \in A
-    #+end_math
+{line-numbers: false}
+~~~
+#+begin_math
+a \in A
+#+end_math
+~~~
 
-``` org
+{line-numbers: false}
+```org
 #+begin_math
 a \in A
 #+end_math

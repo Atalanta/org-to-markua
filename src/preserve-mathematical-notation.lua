@@ -1,5 +1,6 @@
 local directory = PANDOC_SCRIPT_FILE:match("^(.*)/") or "."
 local markua = dofile(directory .. "/mathematical-notation.lua")
+local code = dofile(directory .. "/code-blocks.lua")
 
 local function is_display(inline)
   return inline.t == "Math" and inline.mathtype == "DisplayMath"
@@ -25,6 +26,20 @@ end
 
 return {
   {
+    CodeBlock = function(el)
+      local options = { start = (el.attributes.startFrom or ""):match("^%d+$") }
+
+      for _, class in ipairs(el.classes) do
+        if class == "numberLines" then
+          options.numbered = true
+        elseif class ~= "continuedSourceBlock" and not options.language then
+          options.language = class
+        end
+      end
+
+      return pandoc.RawBlock("markdown", code.render(el.text, options))
+    end,
+
     Para = function(el)
       local blocks, current, split = {}, {}, false
 
