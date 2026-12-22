@@ -71,6 +71,9 @@
           lua ${./tests}/mathematical-blocks-test.lua \
             ${./src}/mathematical-blocks.lua
 
+          lua ${./tests}/code-blocks-test.lua \
+            ${./src}/code-blocks.lua
+
           touch $out
         '';
 
