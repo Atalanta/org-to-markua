@@ -13,6 +13,11 @@
         default = pkgs.writeShellApplication {
           name = "org-to-markua";
           runtimeInputs = [ pkgs.pandoc ];
+          meta = {
+            description = "Convert Org mode documents to Markua manuscripts for Leanpub";
+            license = pkgs.lib.licenses.gpl3Plus;
+            mainProgram = "org-to-markua";
+          };
           text = ''
             usage="usage: org-to-markua INPUT.org [-o OUTPUT.md]"
 
