@@ -56,6 +56,26 @@ For standalone usage:
 nix run . -- chapter.org -o chapter.md
 #+end_example
 
+** Mathematical notation
+
+Write LaTeX inside Org's own constructs. Inline notation such as =\(x \in A\)= becomes a Markua inline span. A displayed equation, written either as =\[ ... \]= or as a =math= block, becomes a Markua display block. The =math= block holds plain LaTeX, exactly as written:
+
+#+begin_example
+#+begin_math
+a \in A
+#+end_math
+#+end_example
+
+The result in the manuscript:
+
+#+begin_example
+```$
+a \in A
+```
+#+end_example
+
+Text inside =src=, =example=, =export= and =comment= blocks is never converted, so a document can quote a =math= block without changing it.
+
 ** Publishing to Leanpub with GitHub Actions
 
 Maintain the Org source documents and generated Markua manuscript on separate branches of the same Git repository.
