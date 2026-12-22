@@ -1,0 +1,80 @@
+* Org-to-markua
+
+Leanpub is a widely used and powerful independent self-publishing tool. Authors who wish to write and publish their work create a manuscript in a dialect of Markdown called Markua. The Leanpub platform consumes the manuscript and transforms it into a PDF and and ePub document.
+
+While Markdown is an acceptable technical writing format, there are people who prefer to write in a different format, especially if they have long experience in it.
+
+This repository provides tooling to allow authors to write in Org mode, including LaTeX mathematical notation, and convert their work into a Markua manuscript suitable for publication through Leanpub.
+
+** Usage
+
+The project takes a Nix-first approach to packaging, testing and distribution, providing a reproducible publishing toolchain that can be incorporated into an author's own project as a flake input, or run from a local clone, with =nix run=.
+
+*** As Flake Input
+
+In the manuscript repo, create a flake which consumes this project's flake in inputs, and uses the org-to-markua derivation to iterate over chapters, generating markdown.
+
+Add to inputs:
+
+#+begin_src nix
+inputs.org-to-markua.url = "github:Atalanta/org-to-markua";
+#+end_src
+
+And outputs:
+
+#+begin_src nix
+outputs = { nixpkgs, org-to-markua, ... }:
+#+end_src
+
+Use the derivation:
+
+#+begin_src nix
+packages.${system}.manuscript =
+  pkgs.runCommand "manuscript" {
+    nativeBuildInputs = [
+      org-to-markua.packages.${system}.default
+    ];
+  } ''
+    mkdir -p $out/manuscript
+
+    for chapter in ${./book}/*.org; do
+      name=$(basename "$chapter" .org)
+
+      org-to-markua "$chapter" \
+        -o "$out/manuscript/$name.md"
+
+      echo "$name.md" >> "$out/manuscript/Book.txt"
+    done
+  '';
+#+end_src
+
+*** Standalone Usage
+
+For standalone usage:
+
+#+begin_example
+nix run . -- chapter.org -o chapter.md
+#+end_example
+
+** Publishing to Leanpub with GitHub Actions
+
+Maintain the Org source documents and generated Markua manuscript on separate branches of the same Git repository.
+
+Write Org documents on the =main= branch. Configure GitHub Actions to build the manuscript using Nix and deliver the generated documents to the =manuscript= branch.
+
+An example workflow is included under =examples/manuscript.yml=.
+
+See Leanpub's documentation:
+
+- [[https://leanpub.com/help/how-to-switch-your-book-to-the-github-writing-mode/][Switch to GitHub writing mode]]
+- [[https://leanpub.com/help/how-do-i-change-the-git-branch-that-i-am-using-in-github-writing-mode/][Configure the preview and publish branches]]
+
+** Development
+
+Run the test suite:
+
+#+begin_example
+nix flake check
+#+end_example
+
+The CI pipeline executes the same check on every push and pull request.
