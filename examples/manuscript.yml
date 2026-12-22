@@ -1,0 +1,49 @@
+name: Build manuscript
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manuscript
+  cancel-in-progress: true
+
+jobs:
+  manuscript:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Build and deliver manuscript
+        run: |
+          output=$(nix build .#manuscript \
+            --no-link --print-out-paths)
+          source=$(git rev-parse HEAD)
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          if git show-ref --verify --quiet refs/remotes/origin/manuscript; then
+            git switch --track origin/manuscript
+          else
+            git switch --orphan manuscript
+          fi
+
+          rm -rf manuscript
+          cp -r "$output/manuscript" .
+
+          git add -A -- manuscript
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Build manuscript from $source"
+            git push origin HEAD:refs/heads/manuscript
+          fi
