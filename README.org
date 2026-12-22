@@ -78,3 +78,7 @@ nix flake check
 #+end_example
 
 The CI pipeline executes the same check on every push and pull request.
+
+** Licence
+
+Org-to-markua is free software, released under the GNU General Public License, version 3 or (at your option) any later version. See the file =LICENSE= for the full text.
