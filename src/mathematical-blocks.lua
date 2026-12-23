@@ -16,6 +16,33 @@ local function find_end(lines, from)
   end
 end
 
+local function author_controls_breaks(parts)
+  local body = table.concat(parts, "\n")
+  return body:find("\\begin", 1, true)
+    or body:find("\\end", 1, true)
+    or body:find("\\\\", 1, true)
+end
+
+local function append_math(output, indent, parts)
+  output[#output + 1] = indent .. "\\["
+  if #parts > 1 and not author_controls_breaks(parts) then
+    output[#output + 1] = indent .. "\\begin{gathered}"
+    for index, part in ipairs(parts) do
+      if index < #parts then
+        output[#output + 1] = part .. " \\\\"
+      else
+        output[#output + 1] = part
+      end
+    end
+    output[#output + 1] = indent .. "\\end{gathered}"
+  else
+    for _, part in ipairs(parts) do
+      output[#output + 1] = part
+    end
+  end
+  output[#output + 1] = indent .. "\\]"
+end
+
 local function expand(source)
   local lines = split_lines(source)
   local output = {}
@@ -35,13 +62,13 @@ local function expand(source)
 
     if close then
       local indent = line:match("^%s*")
-      output[#output + 1] = indent .. "\\["
+      local parts = {}
       for body = index + 1, close - 1 do
         if lines[body]:match("%S") then
-          output[#output + 1] = lines[body]
+          parts[#parts + 1] = lines[body]
         end
       end
-      output[#output + 1] = indent .. "\\]"
+      append_math(output, indent, parts)
       index = close
     else
       if literal then

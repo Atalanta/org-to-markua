@@ -18,12 +18,32 @@ expect(
 
 expect(
   "#+begin_math\n\\sum_{i=1}^{n} a_i\n\\leq x*y*z\n#+end_math",
-  "\\[\n\\sum_{i=1}^{n} a_i\n\\leq x*y*z\n\\]"
+  "\\[\n\\begin{gathered}\n\\sum_{i=1}^{n} a_i \\\\\n\\leq x*y*z\n\\end{gathered}\n\\]"
 )
 
 expect(
   "#+begin_math\na\n\nb\n#+end_math\n",
-  "\\[\na\nb\n\\]\n"
+  "\\[\n\\begin{gathered}\na \\\\\nb\n\\end{gathered}\n\\]\n"
+)
+
+expect(
+  "#+begin_math\n|S| = 4\n\nS = \\{a, b\\}\n\n|I| = 2\n#+end_math\n",
+  "\\[\n\\begin{gathered}\n|S| = 4 \\\\\nS = \\{a, b\\} \\\\\n|I| = 2\n\\end{gathered}\n\\]\n"
+)
+
+expect(
+  "#+begin_math\na \\\\\nb\n#+end_math\n",
+  "\\[\na \\\\\nb\n\\]\n"
+)
+
+expect(
+  "#+begin_math\n\\begin{aligned}\na &= b \\\\\nc &= d\n\\end{aligned}\n#+end_math\n",
+  "\\[\n\\begin{aligned}\na &= b \\\\\nc &= d\n\\end{aligned}\n\\]\n"
+)
+
+expect(
+  "- item\n  #+begin_math\n  a\n  b\n  #+end_math\n",
+  "- item\n  \\[\n  \\begin{gathered}\n  a \\\\\n  b\n  \\end{gathered}\n  \\]\n"
 )
 
 expect(
