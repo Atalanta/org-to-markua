@@ -48,6 +48,11 @@
             )
             [ -z "$output" ] || args+=(-o "$output")
 
+            # Footnote tags must be unique across the whole manuscript,
+            # and pandoc numbers them from 1 in every file.
+            name=$(basename "$input")
+            args+=(--id-prefix="''${name%.*}-")
+
             pandoc "''${args[@]}" "$input"
           '';
         };

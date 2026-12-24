@@ -1,7 +1,7 @@
 # Footnotes in prose
 
-The only graceful[^1] way out is `C-d`, and a vector[^2] holds items in order.
+The only graceful[^footnotes-1] way out is `C-d`, and a vector[^footnotes-2] holds items in order.
 
-[^1]: You can also exit with `C-c`.
+[^footnotes-1]: You can also exit with `C-c`.
 
-[^2]: An ordered list of items.
+[^footnotes-2]: An ordered list of items.
