@@ -1,0 +1,7 @@
+* Footnotes in prose
+
+The only graceful[fn:exit] way out is =C-d=, and a vector[fn:vector] holds items in order.
+
+[fn:exit] You can also exit with =C-c=.
+
+[fn:vector] An ordered list of items.

@@ -42,7 +42,7 @@
 
             args=(
               --from=${./src}/preserve-mathematical-blocks.lua
-              --to=commonmark
+              --to=commonmark+footnotes
               --wrap=none
               --lua-filter=${./src}/preserve-mathematical-notation.lua
             )
